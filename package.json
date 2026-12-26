@@ -1,0 +1,66 @@
+{
+	"name": "@bananaflow/n8n-nodes-bananaflow",
+	"version": "0.1.0",
+	"description": "n8n nodes for Bananaflow, a voice AI platform: place phone calls with your AI agents and start workflows from the results",
+	"license": "MIT",
+	"homepage": "https://bananaflow.ai",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"bananaflow",
+		"voice ai",
+		"voice agent",
+		"phone calls"
+	],
+	"author": {
+		"name": "Bananaflow",
+		"email": "hello@bananaflow.ai"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/bananaflow-ai/bananaflow-n8n.git"
+	},
+	"bugs": {
+		"url": "https://github.com/bananaflow-ai/bananaflow-n8n/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "vitest --run",
+		"typecheck": "tsc --noEmit --incremental false --project test/tsconfig.json",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/BananaflowApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Bananaflow/Bananaflow.node.js",
+			"dist/nodes/BananaflowTrigger/BananaflowTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.7.4",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3",
+		"vitest": "^5.1.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

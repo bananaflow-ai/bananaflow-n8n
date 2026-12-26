@@ -1,0 +1,92 @@
+{
+	"name": "Bananaflow: call a new order and follow up",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## 1. The order starts the call\nOpen **Make Call** and pick your agent: the values it needs appear below it. To test, put your own number in the sample data of **New Order**, because running **Make Call** places a real, billed call. Then replace **New Order** with the trigger of your shop.",
+				"height": 340,
+				"width": 520
+			},
+			"id": "3b0a3c1e-0f6b-4c0f-8a43-0d5d3f0d1a01",
+			"name": "Note 1",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [-60, -160]
+		},
+		{
+			"parameters": {},
+			"id": "3b0a3c1e-0f6b-4c0f-8a43-0d5d3f0d1a02",
+			"name": "New Order",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "call",
+				"operation": "make",
+				"agent": { "__rl": true, "mode": "list", "value": "" },
+				"phoneNumber": "={{ $json.phone }}",
+				"agentValues": { "mappingMode": "defineBelow", "value": null },
+				"uniqueId": "=order-{{ $json.order_id }}",
+				"options": {}
+			},
+			"id": "3b0a3c1e-0f6b-4c0f-8a43-0d5d3f0d1a03",
+			"name": "Make Call",
+			"type": "@bananaflow/n8n-nodes-bananaflow.bananaflow",
+			"typeVersion": 1,
+			"position": [240, 0]
+		},
+		{
+			"parameters": {
+				"content": "## 2. The result comes back\nStarts when a call is over. Add your sheet, CRM or chat app after **Pick Fields**.",
+				"height": 340,
+				"width": 520
+			},
+			"id": "3b0a3c1e-0f6b-4c0f-8a43-0d5d3f0d1a04",
+			"name": "Note 2",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [-60, 240]
+		},
+		{
+			"parameters": { "event": "call.completed", "agentId": "all", "direction": "outbound" },
+			"id": "3b0a3c1e-0f6b-4c0f-8a43-0d5d3f0d1a05",
+			"name": "Bananaflow Trigger",
+			"type": "@bananaflow/n8n-nodes-bananaflow.bananaflowTrigger",
+			"typeVersion": 1,
+			"position": [0, 400],
+			"webhookId": "8c1f7c3a-51d0-4a55-9a0b-3f1a5f0c7e11"
+		},
+		{
+			"parameters": {
+				"assignments": {
+					"assignments": [
+						{
+							"id": "a1",
+							"name": "customer_number",
+							"value": "={{ $json.customer_number }}",
+							"type": "string"
+						},
+						{ "id": "a2", "name": "summary", "value": "={{ $json.summary }}", "type": "string" },
+						{ "id": "a3", "name": "answers", "value": "={{ $json.answers }}", "type": "object" }
+					]
+				},
+				"options": {}
+			},
+			"id": "3b0a3c1e-0f6b-4c0f-8a43-0d5d3f0d1a06",
+			"name": "Pick Fields",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [240, 400]
+		}
+	],
+	"connections": {
+		"New Order": { "main": [[{ "node": "Make Call", "type": "main", "index": 0 }]] },
+		"Bananaflow Trigger": { "main": [[{ "node": "Pick Fields", "type": "main", "index": 0 }]] }
+	},
+	"pinData": {
+		"New Order": [{ "json": { "order_id": 4821, "customer_name": "Asha", "phone": "" } }]
+	},
+	"settings": { "executionOrder": "v1" }
+}

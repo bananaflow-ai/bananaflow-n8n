@@ -1,0 +1,11 @@
+{
+	"node": "@bananaflow/n8n-nodes-bananaflow.bananaflowTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Sales"],
+	"alias": ["voice", "phone", "call", "AI agent"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://docs.bananaflow.ai/integrations/n8n" }],
+		"primaryDocumentation": [{ "url": "https://docs.bananaflow.ai/integrations/n8n" }]
+	}
+}
