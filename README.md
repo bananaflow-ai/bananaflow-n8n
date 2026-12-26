@@ -98,7 +98,7 @@ npm test            # the API is mocked, so no call is placed
 npm run build
 ```
 
-To release, run `npm run release`. It tags the version, and the `publish.yml` workflow publishes the package to npm with provenance.
+To release, change the version in `package.json` and `CHANGELOG.md`, commit, and push a tag with the same version. The `publish.yml` workflow stages it on npm with provenance, and a maintainer approves it on npmjs.com.
 
 ## License
 
