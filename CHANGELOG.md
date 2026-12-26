@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- The nodes use the Bananaflow icon with its black background.
+
 ## 0.1.1
 
 First version.
